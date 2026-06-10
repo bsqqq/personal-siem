@@ -46,6 +46,23 @@ const arquivo = fs.readFileSync("ips.txt", "utf8");
 npm init -y
 ```
 e verifique o ```package.json``` se existe o seguinte par de chave-valor: 
+
 ```json 
 type: module
 ``` 
+- Caso queira ver outras informações de analises além de suspeito ou malicioso, dentro da função ```virustotal()``` no arquivo ```virustotal.js```, considere colocar mais uma linha no bloco:
+  ```javascript
+        .then(
+          (res) =>
+            console.log(
+              `quantos acharam ${url}`,
+              "suspeito:",
+              res.data.attributes.stats.suspicious,
+              "malicioso:",
+              res.data.attributes.stats.malicious,
+  ---------> "resto:",
+              res.data.attributes.stats
+              // isso vai retornar todos os status da analise dos outros motores de antivírus.
+            ),
+        );
+  ```
