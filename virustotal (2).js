@@ -1,0 +1,77 @@
+import fs from "fs";
+
+const arquivo = fs.readFileSync("ips.txt", "utf8");
+const apikey =
+  "SUA_CHAVE_DE_API_DO_VIRUSTOTAL_AQUI";
+
+const ips = arquivo
+  .split("\n")
+  .map((linha) => linha.trim())
+  .filter(Boolean);
+
+function virustotal(url) {
+  let resposta;
+  fetch("https://www.virustotal.com/api/v3/urls", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "x-apikey": apikey,
+    },
+    body: `url=${encodeURIComponent(url)}`,
+  })
+    .then((res) => res.json())
+    .then((res) => {
+      // console.log(`Resultado para ${url}:`, res);
+      resposta = res;
+      fetch(resposta.data.links.self, {
+        method: "GET",
+        headers: {
+          accept: "application/json",
+          "content-type": "application/x-www-form-urlencoded",
+          "x-apikey": apikey,
+        },
+      })
+        .then((res) => res.json())
+        .then(
+          (res) =>
+            console.log(
+              `quantos acharam ${url}`,
+              "suspeito:",
+              res.data.attributes.stats.suspicious,
+              "malicioso:",
+              res.data.attributes.stats.malicious,
+            ),
+        );
+    })
+    .catch((err) => console.error(`Erro ao analisar ${url}:`, err));
+}
+
+const aguardar = ms => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function processarIps() {
+  const cache = [];
+  let contadorRequisicoes = 0;
+
+  for (const ip of ips) {
+    if (cache.includes(ip)) {
+      continue;
+    }
+
+    cache.push(ip);
+    console.log(`Enviando para análise: ${ip}`);
+    virustotal(ip);
+
+    contadorRequisicoes++;
+    if (contadorRequisicoes === 4) {
+      console.log(
+        "Limite de 4 requisições atingido. Aguardando 1 minuto para evitar bloqueio...",
+      );
+      console.log("-----------------------------------------------------");
+      await aguardar(65000);
+      contadorRequisicoes = 0;
+    }
+  }
+}
+
+processarIps();
