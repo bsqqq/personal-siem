@@ -36,7 +36,7 @@ function virustotal(url) {
         .then(
           (res) =>
             console.log(
-              `quantos acharam ${url}`,
+              `[*] quantos acharam ${url}`,
               "suspeito:",
               res.data.attributes.stats.suspicious,
               "malicioso:",
@@ -44,7 +44,7 @@ function virustotal(url) {
             ),
         );
     })
-    .catch((err) => console.error(`Erro ao analisar ${url}:`, err));
+    .catch((err) => console.error(`[-] Erro ao analisar ${url}:`, err));
 }
 
 const aguardar = ms => new Promise((resolve) => setTimeout(resolve, ms));
@@ -59,13 +59,13 @@ async function processarIps() {
     }
 
     cache.push(ip);
-    console.log(`Enviando para análise: ${ip}`);
+    console.log(`[+] Enviando para análise: ${ip}`);
     virustotal(ip);
 
     contadorRequisicoes++;
     if (contadorRequisicoes === 4) {
       console.log(
-        "Limite de 4 requisições atingido. Aguardando 1 minuto para evitar bloqueio...",
+        "[-] Limite de 4 requisições atingido. Aguardando 1 minuto para evitar bloqueio...",
       );
       console.log("-----------------------------------------------------");
       await aguardar(65000);
