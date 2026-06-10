@@ -49,7 +49,9 @@ e verifique o ```package.json``` se existe o seguinte par de chave-valor:
 
 ```json 
 type: module
-``` 
+```
+Se não existir, adicione-o
+
 - Caso queira ver outras informações de analises além de suspeito ou malicioso, dentro da função ```virustotal()``` no arquivo ```virustotal.js```, considere colocar mais uma linha no bloco:
   ```javascript
         .then(
