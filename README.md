@@ -18,7 +18,7 @@ node virustotal.js
 
 ## Troubleshooting
 
-Caso ocorra o erro abaixo:
+- Caso ocorra o erro abaixo:
 
 ```bash
 $ stdout is not a tty
@@ -31,3 +31,21 @@ node ips_externos.js
 ```
 
 Em seguida, copie manualmente a saída exibida no terminal e salve o conteúdo em um arquivo chamado `ips.txt`.
+
+- Não se esqueça de conferir o script ```virustotal.js``` na variavel global ```apikey``` e inserir sua própria chave lá.
+```javascript
+const apikey = "SUA_CHAVE_DE_API_DO_VIRUSTOTAL_AQUI";
+```
+
+- Se for colocar outro nome de arquivo que não seja ```ips.txt``` tenha em mente que terá que atualizar esta informação na variável ```arquivo```
+```javascript
+const arquivo = fs.readFileSync("ips.txt", "utf8");
+```
+- Caso dê algum erro relacionado a importação/require, crie um ```package.json``` com 
+```bash
+npm init -y
+```
+e verifique o ```package.json``` se existe o seguinte par de chave-valor: 
+```json 
+type: module
+``` 
