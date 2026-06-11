@@ -1,8 +1,7 @@
 import fs from "fs";
 
 const arquivo = fs.readFileSync("ips.txt", "utf8");
-const apikey =
-  "a42fc18a93cc75165732689db9d2cea6be73f1556970b23b0fd1093f55a1b785";
+const apikey = "SUA_CHAVE_DE_API_DO_VIRUSTOTAL_AQUI";
 
 const ips = arquivo
   .split("\n")
