@@ -1,0 +1,25 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@api/virustotal": "file:.api/apis/virustotal"
+  },
+  "name": "siem-caseiro",
+  "version": "1.0.0",
+  "description": "Execute o script `ips_externos.js` e redirecione a saída para um arquivo chamado `ips.txt`.",
+  "main": "ips_externos.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bsqqq/personal-siem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bsqqq/personal-siem/issues"
+  },
+  "homepage": "https://github.com/bsqqq/personal-siem#readme"
+}
