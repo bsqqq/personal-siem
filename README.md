@@ -71,7 +71,7 @@ $env:VT_API_KEY="sua_chave_aqui"
 
 > Nunca coloque sua chave diretamente no código nem a envie para o GitHub. Sem a variável `VT_API_KEY`, as consultas falham com `HTTP 401`.
 
-Parâmetros ajustáveis no topo do arquivo `virustotal3.js`:
+Parâmetros ajustáveis no topo do arquivo `siem.js`:
 
 | Constante           | Padrão     | Descrição                                           |
 |---------------------|------------|-----------------------------------------------------|
@@ -118,7 +118,7 @@ Novo IP na fila: 203.0.113.9
 Por padrão o script **só alerta**. Para ele também oferecer o encerramento do processo responsável pela conexão, rode com a flag `--encerrar`:
 
 ```bash
-node virustotal3.js --encerrar
+node siem.js --encerrar
 ```
 
 Quando um alerta é disparado, o terminal pergunta:
