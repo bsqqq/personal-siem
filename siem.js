@@ -5,7 +5,7 @@ import fs from "fs";
 
 const execAsync = promisify(exec);
 const execFileAsync = promisify(execFile);
-const apikey = process.env.VT_API_KEY || "a42fc18a93cc75165732689db9d2cea6be73f1556970b23b0fd1093f55a1b785";
+const apikey = process.env.VT_API_KEY || "";
 
 if (!apikey) {
   console.error("Defina a variável de ambiente VT_API_KEY antes de rodar.");
